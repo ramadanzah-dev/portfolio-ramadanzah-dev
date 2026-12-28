@@ -306,9 +306,31 @@ h1, h2, h3, h4 {
   left: 0;
   width: 76px;
   aspect-ratio: 500 / 734;
-  pointer-events: none;
+  cursor: grab;
+  touch-action: none;
   user-select: none;
   will-change: transform;
+}
+
+.doom-pet.is-grabbing {
+  z-index: 32;
+  cursor: grabbing;
+}
+
+.doom-pet-sprite {
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+}
+
+.doom-pet-art {
+  width: 100%;
+  height: 100%;
+  transform-origin: center;
+}
+
+.doom-pet.is-facing-left .doom-pet-art {
+  transform: scaleX(-1);
 }
 
 .doom-pet img {
@@ -317,6 +339,36 @@ h1, h2, h3, h4 {
   height: 100%;
   object-fit: contain;
   image-rendering: pixelated;
+  pointer-events: none;
+}
+
+.pet-trash {
+  position: fixed;
+  z-index: 31;
+  right: 1rem;
+  bottom: 1rem;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(calc(100% + 1.5rem));
+  transition: opacity .22s ease, transform .22s ease;
+  will-change: transform, opacity;
+}
+
+.pet-trash[hidden] {
+  display: none;
+}
+
+.pet-trash.is-visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.pet-trash-image {
+  width: 68px;
+  height: 138px;
+  flex: none;
+  image-rendering: pixelated;
+  object-fit: contain;
 }
 
 .location-mark {
@@ -343,7 +395,8 @@ footer {
 
 .nav-link:focus-visible,
 a:not(.nav-link):focus-visible,
-.menu-toggle:focus-visible {
+.menu-toggle:focus-visible,
+.pet-toggle:focus-visible {
   outline: 2px solid #6ddd4a;
   outline-offset: 4px;
 }
@@ -463,6 +516,14 @@ a:not(.nav-link):focus-visible,
   }
 
   .doom-pet {
+    display: none;
+  }
+
+  .pet-trash {
+    display: none;
+  }
+
+  .pet-toggle {
     display: none;
   }
 

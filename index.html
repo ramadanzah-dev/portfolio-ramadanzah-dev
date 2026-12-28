@@ -427,9 +427,19 @@
         <p class="mt-1.5 text-sm text-secondary">
           Terbuka untuk berdiskusi tentang rekayasa fullstack, keamanan siber, dan sistem IoT.
         </p>
+        <button
+          id="petToggle"
+          class="pet-toggle mt-3 rounded border border-line px-2 py-1 text-[11px] text-secondary transition-colors hover:border-accent/60 hover:text-primary"
+          type="button"
+          aria-controls="doomPet"
+        >
+          Sembunyikan pet
+        </button>
       </div>
 
-      <a
+      <!-- social media links -->
+      <div class="flex flex-wrap gap-2">
+        <a
         href="https://www.linkedin.com/in/ramadanzah-dev/"
         target="_blank"
         rel="noopener noreferrer"
@@ -441,7 +451,23 @@
           <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10" />
         </svg>
       </a>
+
+      <a
+        href="https://github.com/ramadanzah-dev"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 rounded-lg border border-line bg-surface px-5 py-2.5 text-sm font-medium text-primary transition-colors hover:border-accent/60 hover:text-accent"
+      >
+        <img src="All_logo_and_pictures/cloud/github.svg" alt="" aria-hidden="true" width="20" height="20" loading="lazy" decoding="async" style="background-color: white; border-radius: 4px;" />
+        <span>GitHub</span>
+        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10" />
+        </svg>
+      </a>
     </div>
+    </div>
+
+      <!--  end social media links -->
 
     <div class="mx-auto mt-12 max-w-5xl border-t border-line/50 px-5 pt-6 text-xs text-secondary sm:flex sm:items-center sm:justify-between sm:px-6">
       <p>&copy; 2026 RAMADAN ZAH. Hak cipta dilindungi.</p>
@@ -449,8 +475,22 @@
     </div>
   </footer>
 
-  <div class="doom-pet" aria-hidden="true">
-    <img src="assets/doomguy-walking.png" alt="" width="500" height="734" draggable="false" />
+  <div id="doomPet" class="doom-pet" aria-hidden="true">
+    <div class="doom-pet-sprite">
+      <div class="doom-pet-art">
+        <img src="assets/doomguy-walking.png" alt="" width="500" height="734" draggable="false" />
+      </div>
+    </div>
+  </div>
+  <div id="petTrash" class="pet-trash" aria-hidden="true" hidden>
+    <img
+      class="pet-trash-image"
+      src="trash-transition/Small%20Bin%201%20-%20Animated_0.png"
+      alt=""
+      width="34"
+      height="69"
+      draggable="false"
+    />
   </div>
 
   <!-- GSAP 3.12.5 + ScrollTrigger + ScrollToPlugin -->

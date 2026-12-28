@@ -1,3 +1,5 @@
+let doomPetPatrol;
+
 function initMobileNav() {
   const menuToggle = document.getElementById('menuToggle');
   const primaryNav = document.getElementById('primaryNav');
@@ -30,6 +32,207 @@ function initMobileNav() {
   });
 }
 
+function initPetToggle() {
+  const pet = document.getElementById('doomPet');
+  const toggle = document.getElementById('petToggle');
+  const trash = document.getElementById('petTrash');
+  if (!pet || !toggle || !trash) return;
+  const sprite = pet.querySelector('.doom-pet-sprite');
+  const trashImage = trash.querySelector('.pet-trash-image');
+  if (!sprite || !trashImage) return;
+
+  const storageKey = 'ramadan-zah:doom-pet-hidden';
+  let isHidden = false;
+
+  try {
+    isHidden = localStorage.getItem(storageKey) === 'true';
+  } catch (error) {
+    console.warn('Could not read the Doom pet preference from local storage.', error);
+  }
+
+  const updatePet = (hidden) => {
+    isHidden = hidden;
+    pet.hidden = hidden;
+    toggle.textContent = hidden ? 'Tampilkan pet' : 'Sembunyikan pet';
+    toggle.setAttribute('aria-label', hidden ? 'Tampilkan pet berjalan' : 'Sembunyikan pet berjalan');
+    if (doomPetPatrol) {
+      if (hidden) doomPetPatrol.pause();
+      else doomPetPatrol.play();
+    }
+  };
+
+  updatePet(isHidden);
+  toggle.addEventListener('click', () => {
+    isHidden = !isHidden;
+    updatePet(isHidden);
+
+    try {
+      localStorage.setItem(storageKey, String(isHidden));
+    } catch (error) {
+      console.warn('Could not save the Doom pet preference to local storage.', error);
+    }
+  });
+
+  if (typeof gsap === 'undefined') return;
+
+  let drag = null;
+  let trashHideTimer;
+  let trashFrameIndex = 0;
+  let trashAnimationTimer;
+  const trashFrames = [
+    'trash-transition/Small%20Bin%201%20-%20Animated_0.png',
+    'trash-transition/Small%20Bin%201%20-%20Animated_1.png',
+    'trash-transition/Small%20Bin%201%20-%20Animated_2.png',
+    'trash-transition/Small%20Bin%201%20-%20Animated_3.png',
+  ];
+
+  const setTrashTargeted = (targeted) => {
+    trash.classList.toggle('is-targeted', targeted);
+    if (targeted) {
+      if (trashAnimationTimer) return;
+      trashAnimationTimer = window.setInterval(() => {
+        trashFrameIndex = (trashFrameIndex + 1) % trashFrames.length;
+        trashImage.src = trashFrames[trashFrameIndex];
+      }, 140);
+      return;
+    }
+
+    window.clearInterval(trashAnimationTimer);
+    trashAnimationTimer = null;
+    trashFrameIndex = 0;
+    trashImage.src = trashFrames[0];
+  };
+
+  const showTrash = () => {
+    window.clearTimeout(trashHideTimer);
+    trash.hidden = false;
+    window.requestAnimationFrame(() => trash.classList.add('is-visible'));
+  };
+
+  const hideTrash = () => {
+    trash.classList.remove('is-visible');
+    setTrashTargeted(false);
+    trashHideTimer = window.setTimeout(() => {
+      if (!trash.classList.contains('is-visible')) trash.hidden = true;
+    }, 240);
+  };
+
+  const restoreSprite = () => {
+    gsap.to(sprite, {
+      x: 0,
+      y: 0,
+      rotation: 0,
+      scale: 1,
+      opacity: 1,
+      duration: 0.22,
+      ease: 'power2.out',
+      onComplete: () => {
+        if (!isHidden && doomPetPatrol) doomPetPatrol.play();
+      },
+    });
+  };
+
+  const handlePointerDown = (event) => {
+    if (isHidden || event.button !== 0) return;
+    event.preventDefault();
+
+    const bounds = sprite.getBoundingClientRect();
+    drag = {
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      startY: event.clientY,
+      offsetX: event.clientX - bounds.left,
+      offsetY: event.clientY - bounds.top,
+      startLeft: bounds.left,
+      startTop: bounds.top,
+      isDragging: false,
+    };
+
+    if (doomPetPatrol) doomPetPatrol.pause();
+    pet.setPointerCapture(event.pointerId);
+  };
+
+  const handlePointerMove = (event) => {
+    if (!drag || drag.pointerId !== event.pointerId) return;
+
+    if (!drag.isDragging) {
+      const distance = Math.hypot(event.clientX - drag.startX, event.clientY - drag.startY);
+      if (distance < 6) return;
+      drag.isDragging = true;
+      pet.classList.add('is-grabbing');
+      showTrash();
+    }
+
+    const left = event.clientX - drag.offsetX;
+    const top = event.clientY - drag.offsetY;
+    gsap.set(sprite, {
+      x: left - drag.startLeft,
+      y: top - drag.startTop,
+    });
+
+    const trashBounds = trash.getBoundingClientRect();
+    const isOverTrash = event.clientX >= trashBounds.left
+      && event.clientX <= trashBounds.right
+      && event.clientY >= trashBounds.top
+      && event.clientY <= trashBounds.bottom;
+    setTrashTargeted(isOverTrash);
+  };
+
+  const handlePointerUp = (event, wasCancelled = false) => {
+    if (!drag || drag.pointerId !== event.pointerId) return;
+
+    const currentDrag = drag;
+    drag = null;
+    pet.classList.remove('is-grabbing');
+
+    if (!currentDrag.isDragging) {
+      if (doomPetPatrol) doomPetPatrol.play();
+      return;
+    }
+
+    const trashBounds = trash.getBoundingClientRect();
+    const droppedInTrash = !wasCancelled
+      && event.clientX >= trashBounds.left
+      && event.clientX <= trashBounds.right
+      && event.clientY >= trashBounds.top
+      && event.clientY <= trashBounds.bottom;
+
+    hideTrash();
+
+    if (!droppedInTrash) {
+      restoreSprite();
+      return;
+    }
+
+    const spriteBounds = sprite.getBoundingClientRect();
+    const trashCenterX = trashBounds.left + trashBounds.width / 2;
+    const trashCenterY = trashBounds.top + trashBounds.height / 2;
+    gsap.to(sprite, {
+      x: gsap.getProperty(sprite, 'x') + trashCenterX - (spriteBounds.left + spriteBounds.width / 2),
+      y: gsap.getProperty(sprite, 'y') + trashCenterY - (spriteBounds.top + spriteBounds.height / 2),
+      rotation: 540,
+      scale: 0.2,
+      opacity: 0,
+      duration: 0.48,
+      ease: 'power2.in',
+      onComplete: () => {
+        gsap.set(sprite, { x: 0, y: 0, rotation: 0, scale: 1, opacity: 1 });
+        updatePet(true);
+        try {
+          localStorage.setItem(storageKey, 'true');
+        } catch (error) {
+          console.warn('Could not save the Doom pet preference from the trash interaction.', error);
+        }
+      },
+    });
+  };
+
+  pet.addEventListener('pointerdown', handlePointerDown);
+  pet.addEventListener('pointermove', handlePointerMove);
+  pet.addEventListener('pointerup', (event) => handlePointerUp(event));
+  pet.addEventListener('pointercancel', (event) => handlePointerUp(event, true));
+}
+
 // Initialize tasteful, 60fps GSAP animations with reduced-motion support
 function initGSAP() {
   if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined' || typeof ScrollToPlugin === 'undefined') return;
@@ -42,6 +245,7 @@ function initGSAP() {
     if (!pet) return;
 
     gsap.set(pet, { x: 0, scaleX: 1 });
+    pet.classList.remove('is-facing-left');
     let patrol;
     patrol = gsap.to(pet, {
       x: () => Math.max(0, document.documentElement.clientWidth - pet.offsetWidth),
@@ -50,8 +254,10 @@ function initGSAP() {
       repeat: -1,
       yoyo: true,
       repeatRefresh: true,
-      onRepeat: () => gsap.set(pet, { scaleX: patrol.iteration() % 2 ? 1 : -1 }),
+      onRepeat: () => pet.classList.toggle('is-facing-left', patrol.iteration() % 2 === 0),
     });
+    doomPetPatrol = patrol;
+    if (pet.hidden) patrol.pause();
 
     const refreshPatrol = () => patrol.invalidate();
     window.addEventListener('resize', refreshPatrol);
@@ -59,6 +265,7 @@ function initGSAP() {
     return () => {
       window.removeEventListener('resize', refreshPatrol);
       patrol.kill();
+      if (doomPetPatrol === patrol) doomPetPatrol = null;
     };
   });
 
@@ -204,6 +411,8 @@ function initGSAP() {
     };
   });
 }
+
+initPetToggle();
 
 window.addEventListener('load', () => {
   initMobileNav();
