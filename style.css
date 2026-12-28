@@ -78,6 +78,25 @@ h1, h2, h3, h4 {
   padding: 10px 14px 10px 20px;
 }
 
+.site-brand-mark {
+  display: block;
+  width: 28px;
+  height: 28px;
+  flex: none;
+  overflow: hidden;
+  border: 1px solid rgba(244, 240, 229, .14);
+  border-radius: 6px;
+  background-color: #141712;
+}
+
+.site-brand-mark img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  image-rendering: pixelated;
+}
+
 .site-nav {
   display: flex;
   align-items: center;
@@ -207,6 +226,38 @@ h1, h2, h3, h4 {
   margin-top: 1rem;
   color: #aaa99d;
   font: 11px/1.5 "JetBrains Mono", monospace;
+}
+
+.section-with-decoration {
+  position: relative;
+}
+
+.section-decoration {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+  image-rendering: pixelated;
+}
+
+.section-decoration--projects {
+  left: max(.75rem, calc((100% - 64rem) / 2 - 2rem));
+  width: clamp(10rem, 16vw, 14rem);
+  transform: translateY(-100%);
+}
+
+.section-decoration--credentials {
+  left: clamp(1rem, 6vw, 5rem);
+  width: clamp(9rem, 14vw, 12rem);
+  transform: translateY(-70%);
+}
+
+.section-decoration--footer {
+  right: clamp(1rem, 6vw, 5rem);
+  width: clamp(8rem, 12vw, 10rem);
+  transform: translateY(-70%);
 }
 
 .projects-banner {
@@ -414,6 +465,20 @@ a:not(.nav-link):focus-visible,
   .doom-pet {
     display: none;
   }
+
+  .section-decoration {
+    display: none;
+  }
+
+  .site-brand-mark {
+    background-image: url("assets/favicon.png");
+    background-position: center;
+    background-size: cover;
+  }
+
+  .site-brand-mark img {
+    display: none;
+  }
 }
 
 @media (max-width: 767px) {
@@ -425,6 +490,19 @@ a:not(.nav-link):focus-visible,
   .about-coffee {
     width: min(100%, 22rem);
     justify-self: center;
+  }
+
+  .section-decoration--projects {
+    left: .5rem;
+    width: clamp(10rem, 45vw, 12rem);
+  }
+
+  .section-decoration--credentials {
+    width: clamp(8rem, 38vw, 10rem);
+  }
+
+  .section-decoration--footer {
+    width: clamp(7rem, 34vw, 9rem);
   }
 
   .doom-pet {
