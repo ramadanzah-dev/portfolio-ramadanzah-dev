@@ -1,121 +1,211 @@
-"use strict";
+function initMobileNav() {
+  const menuToggle = document.getElementById('menuToggle');
+  const primaryNav = document.getElementById('primaryNav');
+  const header = document.querySelector('.site-header');
+  if (!menuToggle || !primaryNav || !header) return;
 
-/* =========================================================
-   Ubah hanya dua baris di bawah untuk mengatur jadwal.
-   Format ISO 8601 dengan zona waktu (WIB = +07:00).
-   ========================================================= */
-const MAINTENANCE_START = new Date("2026-10-06T20:00:00+07:00");
-const MAINTENANCE_END = new Date("2026-10-30T21:00:00+07:00");
-/* ========================================================= */
+  const setMenuOpen = (isOpen) => {
+    menuToggle.setAttribute('aria-expanded', String(isOpen));
+    menuToggle.setAttribute('aria-label', isOpen ? 'Tutup menu' : 'Buka menu');
+    primaryNav.classList.toggle('is-open', isOpen);
+  };
 
-const unitEls = {
-  days: document.querySelector('[data-unit="days"]'),
-  hours: document.querySelector('[data-unit="hours"]'),
-  minutes: document.querySelector('[data-unit="minutes"]'),
-  seconds: document.querySelector('[data-unit="seconds"]'),
-};
+  menuToggle.addEventListener('click', () => {
+    setMenuOpen(menuToggle.getAttribute('aria-expanded') !== 'true');
+  });
 
-const progressFill = document.getElementById("progress-fill");
-const progressTrack = document.getElementById("progress-track");
-const progressValue = document.getElementById("progress-value");
-const progressNote = document.getElementById("progress-note");
-const etaStamp = document.getElementById("eta-stamp");
+  primaryNav.querySelectorAll('a[href^="#"]').forEach((link) => {
+    link.addEventListener('click', () => setMenuOpen(false));
+  });
 
-const pad = (value) => String(Math.max(0, value)).padStart(2, "0");
+  document.addEventListener('click', (event) => {
+    if (!header.contains(event.target)) setMenuOpen(false);
+  });
 
-function setUnit(el, value) {
-  const next = pad(value);
-  if (!el || el.textContent === next) return;
-  el.textContent = next;
-  el.classList.remove("is-tick");
-  void el.offsetWidth;
-  el.classList.add("is-tick");
-}
-
-function formatStamp(date) {
-  try {
-    const formatted = new Intl.DateTimeFormat("id-ID", {
-      weekday: "long",
-      day: "numeric",
-      month: "long",
-      year: "numeric",
-      hour: "2-digit",
-      minute: "2-digit",
-      hour12: false,
-      timeZone: "Asia/Jakarta",
-    }).format(date);
-    return formatted + " WIB";
-  } catch (error) {
-    return date.toISOString();
-  }
-}
-
-function updateProgress(now) {
-  const span = MAINTENANCE_END.getTime() - MAINTENANCE_START.getTime();
-  let percent = 100;
-
-  if (span > 0) {
-    percent = Math.round(((now - MAINTENANCE_START.getTime()) / span) * 100);
-    percent = Math.min(100, Math.max(0, percent));
-  }
-
-  progressFill.style.width = percent + "%";
-  progressTrack.setAttribute("aria-valuenow", String(percent));
-  progressValue.textContent = percent + "%";
-  return percent;
-}
-
-function tick() {
-  const now = Date.now();
-  const remaining = Math.max(0, MAINTENANCE_END.getTime() - now);
-
-  setUnit(unitEls.days, Math.floor(remaining / 86400000));
-  setUnit(unitEls.hours, Math.floor(remaining / 3600000) % 24);
-  setUnit(unitEls.minutes, Math.floor(remaining / 60000) % 60);
-  setUnit(unitEls.seconds, Math.floor(remaining / 1000) % 60);
-
-  const percent = updateProgress(now);
-
-  if (remaining === 0) {
-    progressNote.textContent = "Pemeriksaan selesai. Halaman ini menyusul diperbarui.";
-    if (percent >= 100) {
-      etaStamp.textContent = "Selesai";
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
+      setMenuOpen(false);
+      menuToggle.focus();
     }
-  }
+  });
 }
 
-etaStamp.textContent = formatStamp(MAINTENANCE_END);
-tick();
-setInterval(tick, 1000);
+// Initialize tasteful, 60fps GSAP animations with reduced-motion support
+function initGSAP() {
+  if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined' || typeof ScrollToPlugin === 'undefined') return;
+  gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
 
-/* ---------- Form notifikasi (tampilan saja, tanpa backend) ---------- */
-const form = document.getElementById("notify-form");
-const emailInput = document.getElementById("email");
-const message = document.getElementById("notify-msg");
+  const mm = gsap.matchMedia();
 
-function clearMessage() {
-  if (!emailInput.hasAttribute("aria-invalid")) return;
-  emailInput.removeAttribute("aria-invalid");
-  message.textContent = "";
-  delete message.dataset.state;
-}
+  mm.add('(prefers-reduced-motion: no-preference)', () => {
+    const pet = document.querySelector('.doom-pet');
+    if (!pet) return;
 
-emailInput.addEventListener("input", clearMessage);
+    gsap.set(pet, { x: 0, scaleX: 1 });
+    let patrol;
+    patrol = gsap.to(pet, {
+      x: () => Math.max(0, document.documentElement.clientWidth - pet.offsetWidth),
+      duration: () => Math.max(14, document.documentElement.clientWidth / 42),
+      ease: 'none',
+      repeat: -1,
+      yoyo: true,
+      repeatRefresh: true,
+      onRepeat: () => gsap.set(pet, { scaleX: patrol.iteration() % 2 ? 1 : -1 }),
+    });
 
-form.addEventListener("submit", (event) => {
-  event.preventDefault();
-  const value = emailInput.value.trim();
+    const refreshPatrol = () => patrol.invalidate();
+    window.addEventListener('resize', refreshPatrol);
 
-  if (value === "" || !emailInput.checkValidity()) {
-    emailInput.setAttribute("aria-invalid", "true");
-    message.dataset.state = "error";
-    message.textContent = "Masukkan alamat email yang valid, contoh nama@domain.com.";
-    emailInput.focus();
-    return;
+    return () => {
+      window.removeEventListener('resize', refreshPatrol);
+      patrol.kill();
+    };
+  });
+
+  // Always keep reading progress bar functional and lightweight
+  const progressBar = document.getElementById('readingProgress');
+  if (progressBar) {
+    gsap.to(progressBar, {
+      scaleX: 1,
+      ease: 'none',
+      scrollTrigger: {
+        start: 'top top',
+        end: 'max',
+        scrub: true,
+      },
+    });
   }
 
-  emailInput.removeAttribute("aria-invalid");
-  message.dataset.state = "success";
-  message.textContent = "Siap. Kami kabari lewat " + value + " begitu situs kembali online.";
-  form.reset();
+  // Smooth scrolling for navigation links
+  document.querySelectorAll('.nav-link[href^="#"]').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const targetId = link.getAttribute('href');
+      if (!targetId || targetId === '#') return;
+      e.preventDefault();
+      gsap.to(window, {
+        duration: 0.65,
+        scrollTo: { y: targetId, offsetY: 64 },
+        ease: 'power2.out',
+      });
+    });
+  });
+
+  // Only run motion reveals if user does not prefer reduced motion
+  mm.add('(prefers-reduced-motion: no-preference)', () => {
+    gsap.to('.hero-art-image', {
+      yPercent: -7,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: '#hero',
+        start: 'top top',
+        end: 'bottom top',
+        scrub: true,
+      },
+    });
+
+    const intro = gsap.timeline();
+    intro.from('.hero-copy > *', {
+      y: 28,
+      opacity: 0,
+      duration: 0.78,
+      stagger: 0.14,
+      ease: 'power3.out',
+      clearProps: 'transform,opacity',
+    });
+    intro.from('.hero-figure', {
+      y: 38,
+      opacity: 0,
+      scale: 0.94,
+      rotationY: 8,
+      transformPerspective: 900,
+      duration: 1.05,
+      ease: 'power3.out',
+      clearProps: 'transform,opacity',
+    }, '-=.7');
+
+    gsap.utils.toArray('.section-heading').forEach((heading) => {
+      gsap.from(heading, {
+        y: 26,
+        opacity: 0,
+        duration: 0.75,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: heading,
+          start: 'top 82%',
+          once: true,
+        },
+      });
+    });
+
+    ScrollTrigger.batch('.stagger-card', {
+      start: 'top 90%',
+      once: true,
+      onEnter: (els) =>
+        gsap.from(els, {
+          y: 32,
+          opacity: 0,
+          scale: 0.96,
+          stagger: 0.12,
+          duration: 0.72,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+        }),
+    });
+
+    ScrollTrigger.batch('.timeline-row', {
+      start: 'top 90%',
+      once: true,
+      onEnter: (els) =>
+        gsap.from(els, {
+          y: 24,
+          opacity: 0,
+          stagger: 0.1,
+          duration: 0.68,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+        }),
+    });
+  });
+
+  mm.add('(prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine)', () => {
+    const heroArt = document.querySelector('.hero-art');
+    if (!heroArt) return;
+
+    const tilt = (event) => {
+      const bounds = heroArt.getBoundingClientRect();
+      const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+      const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+      gsap.to(heroArt, {
+        rotationX: y * -8,
+        rotationY: x * 10,
+        transformPerspective: 900,
+        duration: 0.35,
+        ease: 'power2.out',
+        overwrite: 'auto',
+      });
+    };
+
+    const resetTilt = () => gsap.to(heroArt, {
+      rotationX: 0,
+      rotationY: 0,
+      duration: 0.55,
+      ease: 'power3.out',
+      overwrite: 'auto',
+    });
+
+    heroArt.addEventListener('pointermove', tilt);
+    heroArt.addEventListener('pointerleave', resetTilt);
+
+    return () => {
+      heroArt.removeEventListener('pointermove', tilt);
+      heroArt.removeEventListener('pointerleave', resetTilt);
+    };
+  });
+}
+
+window.addEventListener('load', () => {
+  initMobileNav();
+  initGSAP();
 });

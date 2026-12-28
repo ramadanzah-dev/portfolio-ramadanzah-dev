@@ -1,113 +1,429 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="dark scroll-smooth">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Dalam Perbaikan | Ramadanzah</title>
-  <meta name="description" content="Situs Ramadanzah sedang dalam pemeliharaan sistem. Layanan kembali online sesuai perkiraan waktu yang tertera di halaman ini.">
-  <meta name="theme-color" content="#0c0a09">
-  <meta name="color-scheme" content="dark">
-  <link rel="preload" href="assets/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/plex-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/hero-maintenance.jpg" as="image">
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAMADAN ZAH — Fullstack Developer, SOC & IoT Engineer</title>
+  <meta name="description" content="Portfolio Ramadan Zah: software developer yang membangun produk web, sistem IoT, dan infrastruktur yang aman." />
+  <meta name="theme-color" content="#090b09" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script src="tailwind.config.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
 </head>
-<body>
-  <div class="backdrop" aria-hidden="true">
-    <div class="backdrop__photo"></div>
-    <span class="backdrop__glow backdrop__glow--a"></span>
-    <span class="backdrop__glow backdrop__glow--b"></span>
-    <div class="backdrop__scrim"></div>
-    <div class="backdrop__grain"></div>
+<body class="min-h-screen antialiased selection:bg-[#f04432]/35 selection:text-[#f4f0e5]">
+  <a class="skip-link" href="#main-content">Lewati ke konten</a>
+
+  <!-- 1. SUBTLE TOP READING PROGRESS BAR -->
+  <div class="fixed inset-x-0 top-0 z-50 h-[2px] bg-transparent" aria-hidden="true">
+    <div id="readingProgress" class="h-full w-full origin-left scale-x-0 bg-[#d97757] will-change-transform"></div>
   </div>
 
-  <div class="shell">
-    <main>
-      <section class="hero" aria-labelledby="hero-title">
-        <div class="hero__copy">
-          <p class="eyebrow reveal reveal--1"><span class="eyebrow__dot"></span>Pemeliharaan sistem berlangsung</p>
-          <h1 class="hero__title reveal reveal--2" id="hero-title">Kami Sedang Dalam Perbaikan</h1>
-          <p class="hero__sub reveal reveal--3">Layanan dimatikan sebentar untuk perbaikan keamanan dan performa. Situs kembali sebelum perkiraan selesai.</p>
+  <!-- 2. FLOATING NAVIGATION -->
+  <header class="site-header">
+    <div class="site-header-inner mx-auto flex items-center justify-between">
+      <a href="#hero" class="nav-link flex items-center gap-2.5 text-sm font-semibold tracking-tight text-primary">
+        <span class="inline-block h-2 w-2 rounded-[2px] bg-accent"></span>
+        <span>RAMADAN ZAH</span>
+      </a>
+
+      <nav id="primaryNav" aria-label="Navigasi utama" class="site-nav text-sm font-medium text-secondary">
+        <a href="#about" class="nav-link transition-colors hover:text-primary">Tentang</a>
+        <a href="#projects" class="nav-link transition-colors hover:text-primary">Proyek</a>
+        <a href="#credentials" class="nav-link transition-colors hover:text-primary">Pencapaian</a>
+        <a href="#experience" class="nav-link transition-colors hover:text-primary">Perjalanan</a>
+        <a href="#contact" class="nav-link rounded-full border border-line bg-surface px-3.5 py-1.5 text-xs text-primary transition-colors hover:border-accent/60 hover:text-accent">
+          Hubungi
+        </a>
+      </nav>
+
+      <button
+        id="menuToggle"
+        class="menu-toggle"
+        type="button"
+        aria-label="Buka menu"
+        aria-expanded="false"
+        aria-controls="primaryNav"
+      >
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- 3. HERO SECTION -->
+    <section id="hero" class="mx-auto max-w-5xl px-5 pb-20 pt-20 sm:px-6 md:pb-28 md:pt-28">
+      <div class="hero-reveal grid grid-cols-1 items-center gap-10 lg:grid-cols-[1.05fr_.8fr]">
+        <div class="hero-copy flex flex-col gap-8">
+        <div class="flex items-center gap-3 font-mono text-xs text-secondary">
+          <span class="location-mark" aria-hidden="true"></span>
+          <span>Bandar Lampung / Tanggamus, Indonesia</span>
         </div>
 
-        <div class="panel reveal reveal--4">
-          <div class="countdown" role="timer" aria-live="off" aria-label="Hitung mundur menuju selesai">
-            <p class="countdown__label">Perkiraan selesai</p>
-            <ol class="countdown__grid">
-              <li class="unit">
-                <span class="unit__value" data-unit="days">00</span>
-                <span class="unit__name">Hari</span>
-              </li>
-              <li class="unit">
-                <span class="unit__value" data-unit="hours">00</span>
-                <span class="unit__name">Jam</span>
-              </li>
-              <li class="unit">
-                <span class="unit__value" data-unit="minutes">00</span>
-                <span class="unit__name">Menit</span>
-              </li>
-              <li class="unit">
-                <span class="unit__value" data-unit="seconds">00</span>
-                <span class="unit__name">Detik</span>
-              </li>
-            </ol>
-            <p class="countdown__stamp" id="eta-stamp">Jumat, 9 Oktober 2026 pukul 21.00 WIB</p>
+        <div class="max-w-3xl space-y-5">
+          <h1 class="text-4xl font-bold tracking-tight text-primary sm:text-5xl md:text-6xl">
+            RAMADAN ZAH
+          </h1>
+          <p class="text-xl font-medium tracking-tight text-accent sm:text-2xl">
+            Fullstack Developer, SOC &amp; IoT Engineer
+          </p>
+          <p class="max-w-2xl text-base leading-relaxed text-secondary sm:text-lg">
+            Membangun platform web yang andal, menjaga keamanan sistem jaringan, dan menghubungkan perangkat IoT dengan kebutuhan nyata.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3.5 pt-2">
+          <a href="#projects" class="nav-link rounded-lg bg-accent px-5 py-2.5 text-sm font-medium text-[#0b0d10] transition-opacity hover:opacity-90">
+            Lihat proyek
+          </a>
+          <a href="#contact" class="nav-link rounded-lg border border-line bg-surface px-5 py-2.5 text-sm font-medium text-primary transition-colors hover:border-accent/50">
+            Hubungi
+          </a>
+        </div>
+        </div>
+
+        <figure class="hero-figure">
+          <div class="hero-art">
+            <img
+              src="assets/doom.gif"
+              alt="Ilustrasi pixel art seorang prajurit berzirah hijau"
+              class="hero-art-image"
+              fetchpriority="high"
+            />
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 4. ABOUT -->
+    <section id="about" class="border-t border-line/70 py-20 md:py-24">
+      <div class="mx-auto max-w-5xl px-5 sm:px-6">
+        <div class="about-intro">
+          <div class="about-copy">
+            <div class="section-heading max-w-xl">
+              <p class="font-mono text-xs uppercase tracking-widest text-accent">Profil</p>
+              <h2 class="mt-2 text-2xl font-semibold tracking-tight text-primary sm:text-3xl">
+                Tentang saya
+              </h2>
+              <p class="mt-3 text-sm leading-relaxed text-secondary sm:text-base">
+                Sebagai Fullstack Developer, SOC &amp; IoT Engineer, saya merancang aplikasi web yang mudah dikembangkan, termasuk portal institusi dan REST API yang terhubung ke aplikasi mobile. Saya juga mengembangkan sistem IoT dengan telemetri multisensor dan kendali aktuator otomatis untuk pertanian serta peringatan dini lingkungan, sekaligus memantau insiden keamanan, meninjau log sistem, menilai kerentanan, dan mengelola infrastruktur Linux.
+              </p>
+            </div>
+
+            <div class="tech-stack">
+              <h3 id="tech-stack-title" class="font-mono text-xs uppercase tracking-widest text-accent">Tech Stack</h3>
+              <ul class="tech-stack-list" aria-labelledby="tech-stack-title">
+                <li class="tech-stack-item">
+                  <img src="All_logo_and_pictures/frameworks/laravel.svg" alt="" aria-hidden="true" width="20" height="20" loading="lazy" decoding="async" />
+                  <span>Laravel</span>
+                </li>
+                <li class="tech-stack-item">
+                  <img src="All_logo_and_pictures/social%20icons/php.svg" alt="" aria-hidden="true" width="20" height="20" loading="lazy" decoding="async" />
+                  <span>PHP</span>
+                </li>
+                <li class="tech-stack-item">
+                  <img src="All_logo_and_pictures/programming%20languages/javascript.svg" alt="" aria-hidden="true" width="20" height="20" loading="lazy" decoding="async" />
+                  <span>JavaScript</span>
+                </li>
+                <li class="tech-stack-item">
+                  <img src="All_logo_and_pictures/frameworks/tailwindcss.svg" alt="" aria-hidden="true" width="20" height="20" loading="lazy" decoding="async" />
+                  <span>Tailwind CSS</span>
+                </li>
+                <li class="tech-stack-item">
+                  <img src="All_logo_and_pictures/frameworks/android.svg" alt="" aria-hidden="true" width="20" height="20" loading="lazy" decoding="async" />
+                  <span>Android</span>
+                </li>
+                <li class="tech-stack-item">
+                  <img src="All_logo_and_pictures/social%20icons/linux.svg" alt="" aria-hidden="true" width="20" height="20" loading="lazy" decoding="async" />
+                  <span>Linux</span>
+                </li>
+                <li class="tech-stack-item">
+                  <img src="All_logo_and_pictures/programming%20languages/bash.svg" alt="" aria-hidden="true" width="20" height="20" loading="lazy" decoding="async" />
+                  <span>Bash</span>
+                </li>
+                <li class="tech-stack-item">
+                  <img src="All_logo_and_pictures/others/json.svg" alt="" aria-hidden="true" width="20" height="20" loading="lazy" decoding="async" />
+                  <span>JSON</span>
+                </li>
+                <li class="tech-stack-item">
+                  <img src="All_logo_and_pictures/text%20editors/vscode.svg" alt="" aria-hidden="true" width="20" height="20" loading="lazy" decoding="async" />
+                  <span>VS Code</span>
+                </li>
+                <li class="tech-stack-item">
+                  <img src="All_logo_and_pictures/cloud/github.svg" alt="" aria-hidden="true" width="20" height="20" loading="lazy" decoding="async" style="background-color: white; border-radius: 4px;" />
+                  <span>GitHub</span>
+                </li>
+                <li class="tech-stack-item">
+                  <img src="All_logo_and_pictures/databases/mysql.svg" alt="" aria-hidden="true" width="20" height="20" loading="lazy" decoding="async" style="background-color: white; border-radius: 4px;" />
+                  <span>MySQL</span>
+                </li>
+                <li class="tech-stack-item">
+                  <img src="All_logo_and_pictures/ides/android-studio.svg" alt="" aria-hidden="true" width="20" height="20" loading="lazy" decoding="async" />
+                  <span>Android Studio</span>
+                </li>
+                <li class="tech-stack-item">
+                  <img src="All_logo_and_pictures/extensions/platformio.svg" alt="" aria-hidden="true" width="20" height="20" loading="lazy" decoding="async" />
+                  <span>PlatformIO</span>
+                </li>
+                <li class="tech-stack-item">
+                  <img src="All_logo_and_pictures/programming%20languages/c++.svg" alt="" aria-hidden="true" width="20" height="20" loading="lazy" decoding="async" />
+                  <span>C++</span>
+                </li>
+                <li class="tech-stack-item">
+                  <img src="All_logo_and_pictures/programming%20languages/python.svg" alt="" aria-hidden="true" width="20" height="20" loading="lazy" decoding="async" />
+                  <span>Python</span>
+                </li>
+              </ul>
+            </div>
           </div>
 
-          <div class="progress">
-            <div class="progress__head">
-              <h2 class="progress__title">Progres pemeliharaan</h2>
-              <span class="progress__value" id="progress-value">0%</span>
+          <figure class="about-coffee">
+            <img
+              src="assets/Coffee Doom GIF.gif"
+              alt="Doom Slayer menikmati kopi"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SELECTED PROJECTS -->
+    <section id="projects" class="border-t border-line/70 py-20 md:py-24">
+      <div class="mx-auto max-w-5xl px-5 sm:px-6">
+        <div class="section-heading projects-banner mb-8 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-widest text-accent">Karya pilihan</p>
+            <h2 class="mt-2 text-2xl font-semibold tracking-tight text-primary sm:text-3xl">
+                Proyek unggulan
+            </h2>
+          </div>
+          <span class="font-mono text-xs text-secondary">3 sistem pilihan</span>
+        </div>
+
+        <div class="space-y-4">
+          <!-- Project 1 -->
+          <article class="stagger-card soft-card rounded-xl p-6 sm:p-8">
+            <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
+              <div class="max-w-2xl">
+                <div class="flex items-center gap-3">
+                  <span class="font-mono text-xs text-accent">01</span>
+                  <h3 class="text-xl font-semibold text-primary">Tani Cerdas</h3>
+                </div>
+                <p class="mt-3 text-sm leading-relaxed text-secondary sm:text-base">
+                  Sistem kendali iklim otomatis untuk hidroponik. Memantau suhu, kelembapan, cahaya, dan CO₂ melalui multisensor untuk mengatur aktuator secara langsung.
+                </p>
+              </div>
+              <div class="flex shrink-0 flex-wrap gap-1.5 font-mono text-[11px] text-secondary sm:justify-end">
+                <span class="rounded border border-line bg-canvas px-2.5 py-1">IoT</span>
+                <span class="rounded border border-line bg-canvas px-2.5 py-1">Multi-sensor</span>
+                <span class="rounded border border-line bg-canvas px-2.5 py-1">Automation</span>
+              </div>
             </div>
-            <!-- div+role dipakai supaya transisi lebar pakai CSS mulus di semua browser -->
-            <!-- [html-validate-disable-next prefer-native-element] -->
-            <div class="progress__track" id="progress-track" role="progressbar" aria-label="Progres pemeliharaan" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-              <span class="progress__fill" id="progress-fill"></span>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="stagger-card soft-card rounded-xl p-6 sm:p-8">
+            <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
+              <div class="max-w-2xl">
+                <div class="flex items-center gap-3">
+                  <span class="font-mono text-xs text-accent">02</span>
+                  <h3 class="text-xl font-semibold text-primary">Portal LPM Darmajaya</h3>
+                </div>
+                <p class="mt-3 text-sm leading-relaxed text-secondary sm:text-base">
+                  Portal penjaminan mutu dan akreditasi untuk mengelola standar institusi, dokumen pendukung, dan alur audit secara terpusat.
+                </p>
+              </div>
+              <div class="flex shrink-0 flex-wrap gap-1.5 font-mono text-[11px] text-secondary sm:justify-end">
+                <span class="rounded border border-line bg-canvas px-2.5 py-1">Fullstack</span>
+                <span class="tech-chip rounded border border-line bg-canvas px-2.5 py-1">
+                  <img src="All_logo_and_pictures/frameworks/laravel.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+                  Laravel
+                </span>
+                <span class="rounded border border-line bg-canvas px-2.5 py-1">Web Portal</span>
+              </div>
             </div>
-            <p class="progress__note" id="progress-note">Tim sedang menyelesaikan pemeriksaan bertahap.</p>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="stagger-card soft-card rounded-xl p-6 sm:p-8">
+            <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
+              <div class="max-w-2xl">
+                <div class="flex items-center gap-3">
+                  <span class="font-mono text-xs text-accent">03</span>
+                  <h3 class="text-xl font-semibold text-primary">Sistem Absensi Laboran</h3>
+                </div>
+                <p class="mt-3 text-sm leading-relaxed text-secondary sm:text-base">
+                  Sistem penjadwalan laboratorium dan absensi berbasis Laravel untuk mengelola jadwal praktikum, data asisten, dan laporan operasional.
+                </p>
+              </div>
+              <div class="flex shrink-0 flex-wrap gap-1.5 font-mono text-[11px] text-secondary sm:justify-end">
+                <span class="tech-chip rounded border border-line bg-canvas px-2.5 py-1">
+                  <img src="All_logo_and_pictures/frameworks/laravel.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+                  Laravel
+                </span>
+                <span class="tech-chip rounded border border-line bg-canvas px-2.5 py-1">
+                  <img src="All_logo_and_pictures/social%20icons/php.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+                  PHP
+                </span>
+                <span class="tech-chip rounded border border-line bg-canvas px-2.5 py-1">
+                  <img src="All_logo_and_pictures/frameworks/tailwindcss.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+                  Tailwind CSS
+                </span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CREDENTIALS & RESEARCH -->
+    <section id="credentials" class="border-t border-line/70 py-20 md:py-24">
+      <div class="mx-auto max-w-5xl px-5 sm:px-6">
+        <div class="section-heading mb-12">
+          <p class="font-mono text-xs uppercase tracking-widest text-accent">Pencapaian</p>
+          <h2 class="mt-2 text-2xl font-semibold tracking-tight text-primary sm:text-3xl">
+            Penghargaan, kekayaan intelektual &amp; riset
+          </h2>
+        </div>
+
+        <div class="grid gap-5 sm:grid-cols-2">
+          <article class="stagger-card soft-card rounded-xl p-6">
+            <span class="font-mono text-[11px] uppercase tracking-wider text-accent">April 2026 · Hak Cipta</span>
+            <h3 class="mt-2 text-base font-semibold text-primary">2 Sertifikat Hak Cipta — Peringatan Dini Banjir IoT</h3>
+            <p class="mt-2 text-sm leading-relaxed text-secondary">
+              Kekayaan intelektual terdaftar untuk sistem peringatan dini banjir berbasis IoT di Bandar Lampung.
+            </p>
+          </article>
+
+          <article class="stagger-card soft-card rounded-xl p-6">
+            <span class="font-mono text-[11px] uppercase tracking-wider text-accent">Publikasi</span>
+            <h3 class="mt-2 text-base font-semibold text-primary">Integrasi Laravel &amp; Android untuk IoT Greenhouse</h3>
+            <p class="mt-2 text-sm leading-relaxed text-secondary">
+              Publikasi ilmiah tentang integrasi API Laravel dan Android untuk pemantauan lingkungan greenhouse.
+            </p>
+          </article>
+
+          <article class="stagger-card soft-card rounded-xl p-6">
+            <span class="font-mono text-[11px] uppercase tracking-wider text-accent">Akhir 2025 · Penghargaan</span>
+            <h3 class="mt-2 text-base font-semibold text-primary">Juara 2 — IoT, Kompetisi Vokasi ASEAN</h3>
+            <p class="mt-2 text-sm leading-relaxed text-secondary">
+              Meraih juara dua kategori Internet of Things dalam kompetisi vokasi tingkat ASEAN di Tiongkok.
+            </p>
+          </article>
+
+          <article class="stagger-card soft-card rounded-xl p-6">
+            <span class="font-mono text-[11px] uppercase tracking-wider text-accent">Sertifikasi</span>
+            <h3 class="mt-2 text-base font-semibold text-primary">Administrator Jaringan — BNSP / Kominfo</h3>
+            <p class="mt-2 text-sm leading-relaxed text-secondary">
+              Sertifikasi kompetensi administrasi jaringan yang mencakup konfigurasi, troubleshooting, dan dasar infrastruktur.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. EXPERIENCE & EDUCATION TIMELINE -->
+    <section id="experience" class="border-t border-line/70 py-20 md:py-24">
+      <div class="mx-auto max-w-5xl px-5 sm:px-6">
+        <div class="section-heading mb-12">
+          <p class="font-mono text-xs uppercase tracking-widest text-accent">Perjalanan</p>
+          <h2 class="mt-2 text-2xl font-semibold tracking-tight text-primary sm:text-3xl">
+            Pengalaman &amp; pendidikan
+          </h2>
+        </div>
+
+        <div class="divide-y divide-line/80 border-y border-line/80">
+          <!-- Education -->
+          <div class="timeline-row grid gap-2 py-6 sm:grid-cols-[140px_1fr] sm:gap-8">
+            <span class="font-mono text-xs text-secondary sm:pt-1">2022 – 2026</span>
+            <div>
+              <h3 class="text-base font-semibold text-primary">Sarjana Teknologi Komputer</h3>
+              <p class="mt-0.5 text-sm text-accent">IIB Darmajaya</p>
+              <p class="mt-2 text-sm text-secondary">Lulus dengan IPK 3,9, berfokus pada rekayasa perangkat lunak, sistem IoT, dan jaringan komputer.</p>
+            </div>
+          </div>
+
+          <!-- Role 1 -->
+          <div class="timeline-row grid gap-2 py-6 sm:grid-cols-[140px_1fr] sm:gap-8">
+            <span class="font-mono text-xs text-secondary sm:pt-1">2025 – 2026</span>
+            <div>
+              <h3 class="text-base font-semibold text-primary">Spesialis Keamanan Siber / SOC</h3>
+              <p class="mt-0.5 text-sm text-secondary">Instansi pemerintah / daerah, Lampung</p>
+              <p class="mt-2 text-sm text-secondary">Pemantauan ancaman, analisis log, penilaian kerentanan, dan penguatan infrastruktur Linux.</p>
+            </div>
+          </div>
+
+          <!-- Role 2 -->
+          <div class="timeline-row grid gap-2 py-6 sm:grid-cols-[140px_1fr] sm:gap-8">
+            <span class="font-mono text-xs text-secondary sm:pt-1">2024 – 2025</span>
+            <div>
+              <h3 class="text-base font-semibold text-primary">Developer Web &amp; IoT</h3>
+              <p class="mt-0.5 text-sm text-secondary">Proyek agroteknologi</p>
+              <p class="mt-2 text-sm text-secondary">Membangun kendali iklim otomatis, REST API, dan dashboard pemantauan langsung untuk sistem hidroponik dan greenhouse.</p>
+            </div>
+          </div>
+
+          <!-- Role 3 -->
+          <div class="timeline-row grid gap-2 py-6 sm:grid-cols-[140px_1fr] sm:gap-8">
+            <span class="font-mono text-xs text-secondary sm:pt-1">2023 – 2024</span>
+            <div>
+              <h3 class="text-base font-semibold text-primary">Asisten Laboratorium &amp; Developer Sistem Kampus</h3>
+              <p class="mt-0.5 text-sm text-secondary">IIB Darmajaya</p>
+              <p class="mt-2 text-sm text-secondary">Mendukung kegiatan praktikum dan mengembangkan aplikasi Laravel internal untuk penjadwalan lab serta dokumentasi penjaminan mutu.</p>
+            </div>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
+  </main>
 
-      <section class="notify" aria-labelledby="notify-title">
-        <div class="notify__inner reveal reveal--5">
-          <h2 class="notify__title" id="notify-title">Beri tahu saya saat online</h2>
-          <p class="notify__lead">Masukkan email, kami kirim satu notifikasi begitu layanan pulih.</p>
-
-          <form class="notify__form" id="notify-form" novalidate>
-            <div class="field">
-              <label class="field__label" for="email">Alamat email</label>
-              <input class="field__input" type="email" id="email" name="email" autocomplete="email" inputmode="email" placeholder="nama@domain.com" required aria-describedby="email-help">
-            </div>
-            <button class="btn" type="submit">Kirim notifikasi</button>
-          </form>
-
-          <p class="notify__help" id="email-help">Satu email saja untuk kabar ini. Tanpa newsletter.</p>
-          <p class="notify__msg" id="notify-msg" role="status" aria-live="polite"></p>
-        </div>
-      </section>
-    </main>
-
-    <footer class="footer">
-      <div class="footer__id">
-        <p class="footer__name">Ramadanzah</p>
-        <p class="footer__role">Web &amp; IoT Developer</p>
-        <p class="footer__copy">&copy; 2026 Ramadanzah</p>
+  <!-- 8. CLEAN FOOTER / CONTACT -->
+  <footer id="contact" class="border-t border-line/80 bg-[#090b0e] py-16">
+    <div class="mx-auto flex max-w-5xl flex-col items-start justify-between gap-6 px-5 sm:flex-row sm:items-center sm:px-6">
+      <div>
+        <h2 class="text-xl font-semibold tracking-tight text-primary">Mari terhubung</h2>
+        <p class="mt-1.5 text-sm text-secondary">
+          Terbuka untuk berdiskusi tentang rekayasa fullstack, keamanan siber, dan sistem IoT.
+        </p>
       </div>
 
-      <nav class="footer__nav" aria-label="Kontak dan media sosial">
-        <a class="footer__mail" href="mailto:halo@ramadanzah.com">halo@ramadanzah.com</a>
-        <ul class="socials">
-          <li>
-            <a class="social" href="https://github.com/ramadanzah-dev" rel="me noopener" aria-label="GitHub">
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-            </a>
-          </li>
-        </ul>
-      </nav>
-    </footer>
+      <a
+        href="https://www.linkedin.com/in/ramadanzah-dev/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 rounded-lg border border-line bg-surface px-5 py-2.5 text-sm font-medium text-primary transition-colors hover:border-accent/60 hover:text-accent"
+      >
+        <span>LinkedIn</span>
+        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10" />
+        </svg>
+      </a>
+    </div>
+
+    <div class="mx-auto mt-12 max-w-5xl border-t border-line/50 px-5 pt-6 text-xs text-secondary sm:flex sm:items-center sm:justify-between sm:px-6">
+      <p>&copy; 2026 RAMADAN ZAH. Hak cipta dilindungi.</p>
+      <p class="mt-1 font-mono text-[11px] sm:mt-0">Lampung, Indonesia</p>
+    </div>
+  </footer>
+
+  <div class="doom-pet" aria-hidden="true">
+    <img src="assets/doomguy-walking.png" alt="" width="500" height="734" draggable="false" />
   </div>
 
-  <script src="script.js" defer></script>
+  <!-- GSAP 3.12.5 + ScrollTrigger + ScrollToPlugin -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollToPlugin.min.js"></script>
+
+  <script src="script.js"></script>
 </body>
 </html>
