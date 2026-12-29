@@ -246,9 +246,10 @@ function initGSAP() {
 
     gsap.set(pet, { x: 0, scaleX: 1 });
     pet.classList.remove('is-facing-left');
+    const getMaxX = () => Math.max(0, document.documentElement.clientWidth - pet.offsetWidth);
     let patrol;
     patrol = gsap.to(pet, {
-      x: () => Math.max(0, document.documentElement.clientWidth - pet.offsetWidth),
+      x: getMaxX,
       duration: () => Math.max(14, document.documentElement.clientWidth / 42),
       ease: 'none',
       repeat: -1,
@@ -259,7 +260,11 @@ function initGSAP() {
     doomPetPatrol = patrol;
     if (pet.hidden) patrol.pause();
 
-    const refreshPatrol = () => patrol.invalidate();
+    const refreshPatrol = () => {
+      const currentX = gsap.getProperty(pet, 'x');
+      gsap.set(pet, { x: Math.min(currentX, getMaxX()) });
+      patrol.invalidate();
+    };
     window.addEventListener('resize', refreshPatrol);
 
     return () => {
