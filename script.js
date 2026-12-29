@@ -247,29 +247,51 @@ function initGSAP() {
     gsap.set(pet, { x: 0, scaleX: 1 });
     pet.classList.remove('is-facing-left');
     const getMaxX = () => Math.max(0, document.documentElement.clientWidth - pet.offsetWidth);
+    let direction = 1;
     let patrol;
-    patrol = gsap.to(pet, {
-      x: getMaxX,
-      duration: () => Math.max(14, document.documentElement.clientWidth / 42),
-      ease: 'none',
-      repeat: -1,
-      yoyo: true,
-      repeatRefresh: true,
-      onRepeat: () => pet.classList.toggle('is-facing-left', patrol.iteration() % 2 === 0),
-    });
-    doomPetPatrol = patrol;
-    if (pet.hidden) patrol.pause();
+    const patrolToNextEdge = () => {
+      const maxX = getMaxX();
+      const currentX = Math.min(Math.max(Number(gsap.getProperty(pet, 'x')) || 0, 0), maxX);
+      gsap.set(pet, { x: currentX });
+
+      if (maxX === 0) {
+        doomPetPatrol = null;
+        return;
+      }
+
+      if ((direction > 0 && currentX >= maxX) || (direction < 0 && currentX <= 0)) {
+        direction *= -1;
+      }
+
+      pet.classList.toggle('is-facing-left', direction < 0);
+      const targetX = direction > 0 ? maxX : 0;
+      const fullDuration = Math.max(14, document.documentElement.clientWidth / 42);
+      patrol = gsap.to(pet, {
+        x: targetX,
+        duration: fullDuration * Math.abs(targetX - currentX) / maxX,
+        ease: 'none',
+        onComplete: () => {
+          direction *= -1;
+          patrolToNextEdge();
+        },
+      });
+      doomPetPatrol = patrol;
+    };
+
+    patrolToNextEdge();
+    if (pet.hidden && doomPetPatrol) doomPetPatrol.pause();
 
     const refreshPatrol = () => {
-      const currentX = gsap.getProperty(pet, 'x');
-      gsap.set(pet, { x: Math.min(currentX, getMaxX()) });
-      patrol.invalidate();
+      const wasPaused = doomPetPatrol?.paused() ?? false;
+      if (doomPetPatrol) doomPetPatrol.kill();
+      patrolToNextEdge();
+      if ((wasPaused || pet.hidden) && doomPetPatrol) doomPetPatrol.pause();
     };
     window.addEventListener('resize', refreshPatrol);
 
     return () => {
       window.removeEventListener('resize', refreshPatrol);
-      patrol.kill();
+      if (patrol) patrol.kill();
       if (doomPetPatrol === patrol) doomPetPatrol = null;
     };
   });
