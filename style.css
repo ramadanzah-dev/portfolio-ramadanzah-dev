@@ -10,6 +10,40 @@ body {
   overflow-x: hidden;
 }
 
+body.has-offline-notice #main-content {
+  padding-top: 5rem;
+}
+
+.page-loader {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: .75rem;
+  background: #090b09;
+  color: #d97757;
+  font-family: "JetBrains Mono", monospace;
+  font-size: .7rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  transition: opacity .3s ease, visibility .3s ease;
+}
+
+.page-loader img {
+  display: block;
+  width: min(10rem, 48vw);
+  height: auto;
+  object-fit: contain;
+}
+
+.page-loader.is-dismissed {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
 .skip-link {
   position: fixed;
   z-index: 60;
@@ -76,6 +110,84 @@ h1, h2, h3, h4 {
 .site-header-inner {
   max-width: none;
   padding: 10px 14px 10px 20px;
+}
+
+.offline-notice {
+  position: fixed;
+  z-index: 39;
+  top: 84px;
+  left: 50%;
+  display: flex;
+  width: min(calc(100% - 32px), 760px);
+  align-items: center;
+  gap: .8rem;
+  padding: .8rem 1rem;
+  transform: translateX(-50%);
+  border: 1px solid rgba(240, 68, 50, .4);
+  border-radius: 12px;
+  background: rgba(15, 17, 14, .96);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .35);
+  color: #f4f0e5;
+  backdrop-filter: blur(18px);
+}
+
+.offline-notice[hidden] {
+  display: none;
+}
+
+.offline-notice-icon {
+  width: 28px;
+  height: 28px;
+  flex: none;
+  color: #f04432;
+}
+
+.offline-notice-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.offline-notice-title {
+  color: #f04432;
+  font-family: "JetBrains Mono", monospace;
+  font-size: .7rem;
+  font-weight: 500;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.offline-notice-message {
+  margin-top: .2rem;
+  color: #c4c6bc;
+  font-size: .8rem;
+  line-height: 1.45;
+}
+
+.offline-retry {
+  min-height: 40px;
+  flex: none;
+  padding: .55rem .85rem;
+  border: 1px solid rgba(244, 240, 229, .18);
+  border-radius: 8px;
+  background: #171a15;
+  color: #f4f0e5;
+  font-size: .75rem;
+  transition: border-color .2s ease, color .2s ease;
+}
+
+.offline-retry:hover:not(:disabled) {
+  border-color: rgba(240, 68, 50, .65);
+  color: #f04432;
+}
+
+.offline-retry:focus-visible {
+  outline: 2px solid #6ddd4a;
+  outline-offset: 3px;
+}
+
+.offline-retry:disabled {
+  cursor: wait;
+  opacity: .7;
 }
 
 .site-brand-mark {
@@ -406,6 +518,18 @@ a:not(.nav-link):focus-visible,
     top: 10px;
     width: calc(100% - 24px);
     border-radius: 18px;
+  }
+
+  .offline-notice {
+    top: 82px;
+    width: calc(100% - 24px);
+    align-items: flex-start;
+    gap: .65rem;
+    padding: .75rem;
+  }
+
+  .offline-notice-message {
+    font-size: .75rem;
   }
 
   .site-header-inner {

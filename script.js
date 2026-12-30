@@ -1,4 +1,82 @@
 let doomPetPatrol;
+const pageLoaderStartedAt = performance.now();
+
+async function cleanupLegacyOfflineFallback() {
+  if (!('serviceWorker' in navigator) || !('caches' in window) || !window.isSecureContext) return;
+
+  const legacyWorkerUrl = new URL('./sw.js', window.location.href).href;
+  const registrations = await navigator.serviceWorker.getRegistrations();
+  const legacyRegistrations = registrations.filter((registration) =>
+    [registration.active, registration.waiting, registration.installing]
+      .some((worker) => worker?.scriptURL === legacyWorkerUrl),
+  );
+  const wasControlledByLegacyWorker = navigator.serviceWorker.controller?.scriptURL === legacyWorkerUrl;
+
+  await Promise.all(legacyRegistrations.map((registration) => registration.unregister()));
+  const cacheNames = await caches.keys();
+  await Promise.all(
+    cacheNames
+      .filter((cacheName) => cacheName.startsWith('ramadan-zah-offline-'))
+      .map((cacheName) => caches.delete(cacheName)),
+  );
+
+  if (wasControlledByLegacyWorker) window.location.reload();
+}
+
+cleanupLegacyOfflineFallback().catch((error) => {
+  console.error('Could not remove the previous offline fallback.', error);
+});
+
+function initOfflineNotice() {
+  const notice = document.getElementById('offlineNotice');
+  const message = document.getElementById('offlineNoticeMessage');
+  const retry = document.getElementById('offlineRetry');
+  if (!notice || !message || !retry) return;
+
+  const setOffline = (isOffline) => {
+    notice.hidden = !isOffline;
+    document.body.classList.toggle('has-offline-notice', isOffline);
+    if (isOffline) {
+      message.textContent = 'Perangkat sedang offline. Beberapa tautan eksternal mungkin tidak tersedia.';
+      retry.textContent = 'Coba lagi';
+      retry.disabled = false;
+    }
+  };
+
+  window.addEventListener('offline', () => setOffline(true));
+  window.addEventListener('online', () => setOffline(false));
+  setOffline(!navigator.onLine);
+
+  retry.addEventListener('click', async () => {
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 5000);
+    retry.disabled = true;
+    retry.textContent = 'Mengecek...';
+    message.textContent = 'Mencoba menghubungkan kembali...';
+
+    try {
+      const response = await fetch(window.location.href, {
+        method: 'HEAD',
+        cache: 'no-store',
+        signal: controller.signal,
+      });
+      if (!response.ok) {
+        message.textContent = 'Koneksi belum pulih. Konten yang sudah terbuka tetap bisa dilihat.';
+        return;
+      }
+
+      window.location.reload();
+    } catch {
+      message.textContent = 'Koneksi belum pulih. Konten yang sudah terbuka tetap bisa dilihat.';
+    } finally {
+      window.clearTimeout(timeoutId);
+      if (!notice.hidden) {
+        retry.disabled = false;
+        retry.textContent = 'Coba lagi';
+      }
+    }
+  });
+}
 
 function initMobileNav() {
   const menuToggle = document.getElementById('menuToggle');
@@ -440,6 +518,24 @@ function initGSAP() {
 }
 
 initPetToggle();
+initOfflineNotice();
+
+const dismissPageLoader = () => {
+  const delay = Math.max(0, 800 - (performance.now() - pageLoaderStartedAt));
+  window.setTimeout(() => {
+    const pageLoader = document.getElementById('pageLoader');
+    if (pageLoader) {
+      pageLoader.classList.add('is-dismissed');
+      pageLoader.setAttribute('aria-hidden', 'true');
+    }
+  }, delay);
+};
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', dismissPageLoader, { once: true });
+} else {
+  dismissPageLoader();
+}
 
 window.addEventListener('load', () => {
   initMobileNav();
