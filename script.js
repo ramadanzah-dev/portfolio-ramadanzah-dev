@@ -37,8 +37,8 @@ function initOfflineNotice() {
     notice.hidden = !isOffline;
     document.body.classList.toggle('has-offline-notice', isOffline);
     if (isOffline) {
-      message.textContent = 'Perangkat sedang offline. Beberapa tautan eksternal mungkin tidak tersedia.';
-      retry.textContent = 'Coba lagi';
+      message.textContent = window.portfolioTranslate?.('offlineMessage') || 'Perangkat sedang offline. Beberapa tautan eksternal mungkin tidak tersedia.';
+      retry.textContent = window.portfolioTranslate?.('retry') || 'Coba lagi';
       retry.disabled = false;
     }
   };
@@ -51,8 +51,8 @@ function initOfflineNotice() {
     const controller = new AbortController();
     const timeoutId = window.setTimeout(() => controller.abort(), 5000);
     retry.disabled = true;
-    retry.textContent = 'Mengecek...';
-    message.textContent = 'Mencoba menghubungkan kembali...';
+    retry.textContent = window.portfolioTranslate?.('checking') || 'Mengecek...';
+    message.textContent = window.portfolioTranslate?.('reconnecting') || 'Mencoba menghubungkan kembali...';
 
     try {
       const response = await fetch(window.location.href, {
@@ -61,18 +61,18 @@ function initOfflineNotice() {
         signal: controller.signal,
       });
       if (!response.ok) {
-        message.textContent = 'Koneksi belum pulih. Konten yang sudah terbuka tetap bisa dilihat.';
+        message.textContent = window.portfolioTranslate?.('offlineRetryFailed') || 'Koneksi belum pulih. Konten yang sudah terbuka tetap bisa dilihat.';
         return;
       }
 
       window.location.reload();
     } catch {
-      message.textContent = 'Koneksi belum pulih. Konten yang sudah terbuka tetap bisa dilihat.';
+      message.textContent = window.portfolioTranslate?.('offlineRetryFailed') || 'Koneksi belum pulih. Konten yang sudah terbuka tetap bisa dilihat.';
     } finally {
       window.clearTimeout(timeoutId);
       if (!notice.hidden) {
         retry.disabled = false;
-        retry.textContent = 'Coba lagi';
+        retry.textContent = window.portfolioTranslate?.('retry') || 'Coba lagi';
       }
     }
   });
@@ -86,7 +86,7 @@ function initMobileNav() {
 
   const setMenuOpen = (isOpen) => {
     menuToggle.setAttribute('aria-expanded', String(isOpen));
-    menuToggle.setAttribute('aria-label', isOpen ? 'Tutup menu' : 'Buka menu');
+    menuToggle.setAttribute('aria-label', window.portfolioTranslate?.(isOpen ? 'closeMenu' : 'openMenu') || (isOpen ? 'Tutup menu' : 'Buka menu'));
     primaryNav.classList.toggle('is-open', isOpen);
   };
 
@@ -131,8 +131,8 @@ function initPetToggle() {
   const updatePet = (hidden) => {
     isHidden = hidden;
     pet.hidden = hidden;
-    toggle.textContent = hidden ? 'Tampilkan pet' : 'Sembunyikan pet';
-    toggle.setAttribute('aria-label', hidden ? 'Tampilkan pet berjalan' : 'Sembunyikan pet berjalan');
+    toggle.textContent = window.portfolioTranslate?.(hidden ? 'showPet' : 'hidePet') || (hidden ? 'Tampilkan pet' : 'Sembunyikan pet');
+    toggle.setAttribute('aria-label', window.portfolioTranslate?.(hidden ? 'showPetAria' : 'hidePetAria') || (hidden ? 'Tampilkan pet berjalan' : 'Sembunyikan pet berjalan'));
     if (doomPetPatrol) {
       if (hidden) doomPetPatrol.pause();
       else doomPetPatrol.play();
@@ -517,6 +517,194 @@ function initGSAP() {
   });
 }
 
+function initLanguage() {
+  const translations = {
+    id: {
+      navAbout: 'Tentang',
+      navProjects: 'Proyek',
+      navCredentials: 'Pencapaian',
+      navExperience: 'Perjalanan',
+      contactLink: 'Hubungi',
+      openMenu: 'Buka menu',
+      closeMenu: 'Tutup menu',
+      loading: 'Memuat halaman...',
+      offlineTitle: 'Sinyal hilang',
+      offlineMessage: 'Perangkat sedang offline. Beberapa tautan eksternal mungkin tidak tersedia.',
+      retry: 'Coba lagi',
+      checking: 'Mengecek...',
+      reconnecting: 'Mencoba menghubungkan kembali...',
+      offlineRetryFailed: 'Koneksi belum pulih. Konten yang sudah terbuka tetap bisa dilihat.',
+      heroDescription: 'Membangun platform web yang andal, menjaga keamanan sistem jaringan, dan menghubungkan perangkat IoT dengan kebutuhan nyata.',
+      viewProjects: 'Lihat proyek',
+      profileLabel: 'Profil',
+      aboutTitle: 'Tentang saya',
+      aboutDescription: 'Sebagai Fullstack Developer, SOC & IoT Engineer, saya merancang aplikasi web yang mudah dikembangkan, termasuk portal institusi dan REST API yang terhubung ke aplikasi mobile. Saya juga mengembangkan sistem IoT dengan telemetri multisensor dan kendali aktuator otomatis untuk pertanian serta peringatan dini lingkungan, sekaligus memantau insiden keamanan, meninjau log sistem, menilai kerentanan, dan mengelola infrastruktur Linux.',
+      selectedWork: 'Karya pilihan',
+      projectsTitle: 'Proyek unggulan',
+      projectCount: '3 sistem pilihan',
+      project1Description: 'Sistem kendali iklim otomatis untuk hidroponik. Memantau suhu, kelembapan, cahaya, dan CO₂ melalui multisensor untuk mengatur aktuator secara langsung.',
+      project2Description: 'Portal penjaminan mutu dan akreditasi untuk mengelola standar institusi, dokumen pendukung, dan alur audit secara terpusat.',
+      project3Description: 'Sistem penjadwalan laboratorium dan absensi berbasis Laravel untuk mengelola jadwal praktikum, data asisten, dan laporan operasional.',
+      credentialsTitle: 'Penghargaan, kekayaan intelektual & riset',
+      copyrightLabel: '27 April 2026 · Hak Cipta',
+      credential1Title: 'Aplikasi Mobile Peringatan Dini Banjir Berbasis IoT dan Pemantauan DAS Bandar Lampung',
+      credential1Description: 'Sertifikat Hak Cipta No. EC002026055510.',
+      credential2Title: 'Command Center Smart City EWS Bencana Banjir Bandar Lampung',
+      credential2Description: 'Sertifikat Hak Cipta No. EC002026055489.',
+      publicationLabel: 'Publikasi',
+      credential3Title: 'Integrasi Laravel & Android untuk IoT Greenhouse',
+      credential3Description: 'doi.org/10.36257/teknika.v20i3.12040 . Terbit di Jurnal Teknika, Vol. 20 No. 3, Oktober 2026, ISSN 2622-3481.',
+      awardLabel: 'Akhir 2025 · Penghargaan',
+      credential4Title: 'Juara 2 — IoT, Kompetisi Vokasi ASEAN',
+      credential4Description: 'Meraih juara dua kategori Internet of Things dalam kompetisi vokasi tingkat ASEAN di Tiongkok.',
+      certificationLabel: 'Sertifikasi',
+      credential5Title: 'Administrator Jaringan — BNSP / Kominfo',
+      credential5Description: 'Sertifikasi kompetensi administrasi jaringan yang mencakup konfigurasi, troubleshooting, dan dasar infrastruktur.',
+      experienceTitle: 'Pengalaman & pendidikan',
+      educationTitle: 'Sarjana Teknologi Komputer',
+      educationDescription: 'Lulus dengan IPK 3,9, berfokus pada rekayasa perangkat lunak, sistem IoT, dan jaringan komputer.',
+      role1Title: 'Spesialis Keamanan Siber / SOC',
+      role1Organization: 'Instansi pemerintah / daerah, Lampung',
+      role1Description: 'Pemantauan ancaman, analisis log, penilaian kerentanan, dan penguatan infrastruktur Linux.',
+      role2Title: 'Developer Web & IoT',
+      role2Organization: 'Proyek agroteknologi',
+      role2Description: 'Membangun kendali iklim otomatis, REST API, dan dashboard pemantauan langsung untuk sistem hidroponik dan greenhouse.',
+      role3Title: 'Asisten Laboratorium & Developer Sistem Kampus',
+      role3Description: 'Mendukung kegiatan praktikum dan mengembangkan aplikasi Laravel internal untuk penjadwalan lab serta dokumentasi penjaminan mutu.',
+      footerTitle: 'Mari terhubung',
+      footerDescription: 'Terbuka untuk berdiskusi tentang rekayasa fullstack, keamanan siber, dan sistem IoT.',
+      hidePet: 'Sembunyikan pet',
+      showPet: 'Tampilkan pet',
+      hidePetAria: 'Sembunyikan pet berjalan',
+      showPetAria: 'Tampilkan pet berjalan',
+      copyright: '© 2026 RAMADAN ZAH. Hak cipta dilindungi.',
+    },
+    en: {
+      navAbout: 'About',
+      navProjects: 'Projects',
+      navCredentials: 'Achievements',
+      navExperience: 'Journey',
+      contactLink: 'Contact',
+      openMenu: 'Open menu',
+      closeMenu: 'Close menu',
+      loading: 'Loading page...',
+      offlineTitle: 'Connection lost',
+      offlineMessage: 'You are offline. Some external links may be unavailable.',
+      retry: 'Try again',
+      checking: 'Checking...',
+      reconnecting: 'Trying to reconnect...',
+      offlineRetryFailed: 'The connection is not restored yet. Existing content remains available.',
+      heroDescription: 'Building reliable web platforms, protecting network security, and connecting IoT devices to real-world needs.',
+      viewProjects: 'View projects',
+      profileLabel: 'Profile',
+      aboutTitle: 'About me',
+      aboutDescription: 'As a Fullstack Developer, SOC & IoT Engineer, I design maintainable web applications, including institutional portals and REST APIs connected to mobile apps. I also build IoT systems with multisensor telemetry and automatic actuator control for agriculture and environmental early warning, while monitoring security incidents, reviewing system logs, assessing vulnerabilities, and managing Linux infrastructure.',
+      selectedWork: 'Selected work',
+      projectsTitle: 'Featured projects',
+      projectCount: '3 featured systems',
+      project1Description: 'An automated climate control system for hydroponics. It monitors temperature, humidity, light, and CO₂ through multiple sensors to control actuators directly.',
+      project2Description: 'A quality assurance and accreditation portal for centrally managing institutional standards, supporting documents, and audit workflows.',
+      project3Description: 'A Laravel-based laboratory scheduling and attendance system for managing practical sessions, assistant data, and operational reports.',
+      credentialsTitle: 'Awards, intellectual property & research',
+      copyrightLabel: '27 April 2026 · Copyright',
+      credential1Title: 'Mobile Application for IoT-Based Flood Early Warning and Bandar Lampung Watershed Monitoring',
+      credential1Description: 'Copyright certificate No. EC002026055510.',
+      credential2Title: 'Bandar Lampung Flood Disaster Smart City EWS Command Center',
+      credential2Description: 'Copyright certificate No. EC002026055489.',
+      publicationLabel: 'Publication',
+      credential3Title: 'Laravel & Android Integration for IoT Greenhouse',
+      credential3Description: 'doi.org/10.36257/teknika.v20i3.12040. Published in Jurnal Teknika, Vol. 20 No. 3, October 2026, ISSN 2622-3481.',
+      awardLabel: 'Late 2025 · Award',
+      credential4Title: '2nd Place — IoT, ASEAN Vocational Competition',
+      credential4Description: 'Won second place in the Internet of Things category at an ASEAN-level vocational competition in China.',
+      certificationLabel: 'Certification',
+      credential5Title: 'Network Administrator — BNSP / Ministry of Communication and Digital Affairs',
+      credential5Description: 'Professional network administration competency covering configuration, troubleshooting, and infrastructure fundamentals.',
+      experienceTitle: 'Experience & education',
+      educationTitle: 'Bachelor of Computer Technology',
+      educationDescription: 'Graduated with a 3.9 GPA, with a focus on software engineering, IoT systems, and computer networking.',
+      role1Title: 'Cyber Security Specialist / SOC',
+      role1Organization: 'Government / regional institution, Lampung',
+      role1Description: 'Threat monitoring, log analysis, vulnerability assessment, and Linux infrastructure hardening.',
+      role2Title: 'Web & IoT Developer',
+      role2Organization: 'Agrotechnology project',
+      role2Description: 'Built automatic climate control, REST APIs, and real-time monitoring dashboards for hydroponic and greenhouse systems.',
+      role3Title: 'Laboratory Assistant & Campus Systems Developer',
+      role3Description: 'Supported practical activities and developed internal Laravel applications for laboratory scheduling and quality assurance documentation.',
+      footerTitle: 'Let’s connect',
+      footerDescription: 'Open to conversations about fullstack engineering, cybersecurity, and IoT systems.',
+      hidePet: 'Hide pet',
+      showPet: 'Show pet',
+      hidePetAria: 'Hide walking pet',
+      showPetAria: 'Show walking pet',
+      copyright: '© 2026 RAMADAN ZAH. All rights reserved.',
+    },
+  };
+
+  let language = 'id';
+  try {
+    const savedLanguage = localStorage.getItem('ramadan-zah:language');
+    if (savedLanguage === 'id' || savedLanguage === 'en') language = savedLanguage;
+  } catch (error) {
+    console.warn('Could not read the language preference.', error);
+  }
+
+  const applyLanguage = (nextLanguage) => {
+    language = nextLanguage;
+    document.documentElement.lang = language;
+    document.title = language === 'en'
+      ? 'RAMADAN ZAH — Fullstack Developer, SOC & IoT Engineer'
+      : 'RAMADAN ZAH — Fullstack Developer, SOC & IoT Engineer';
+
+    document.querySelectorAll('[data-i18n]').forEach((element) => {
+      const key = element.dataset.i18n;
+      if (translations[language][key] !== undefined) {
+        element.textContent = translations[language][key];
+      }
+    });
+
+    document.querySelectorAll('[data-i18n-aria-label]').forEach((element) => {
+      const key = element.dataset.i18nAriaLabel;
+      if (translations[language][key] !== undefined) {
+        element.setAttribute('aria-label', translations[language][key]);
+      }
+    });
+
+    document.querySelectorAll('[data-language]').forEach((button) => {
+      const isActive = button.dataset.language === language;
+      button.classList.toggle('is-active', isActive);
+      button.setAttribute('aria-pressed', String(isActive));
+    });
+
+    const menuToggle = document.getElementById('menuToggle');
+    if (menuToggle) {
+      const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
+      menuToggle.setAttribute('aria-label', translations[language][isOpen ? 'closeMenu' : 'openMenu']);
+    }
+
+    const petToggle = document.getElementById('petToggle');
+    if (petToggle) {
+      const petHidden = document.getElementById('doomPet')?.hidden;
+      petToggle.textContent = translations[language][petHidden ? 'showPet' : 'hidePet'];
+      petToggle.setAttribute('aria-label', translations[language][petHidden ? 'showPetAria' : 'hidePetAria']);
+    }
+
+    try {
+      localStorage.setItem('ramadan-zah:language', language);
+    } catch (error) {
+      console.warn('Could not save the language preference.', error);
+    }
+  };
+
+  document.querySelectorAll('[data-language]').forEach((button) => {
+    button.addEventListener('click', () => applyLanguage(button.dataset.language));
+  });
+
+  window.portfolioTranslate = (key) => translations[language][key] ?? key;
+  applyLanguage(language);
+}
+
+initLanguage();
 initPetToggle();
 initOfflineNotice();
 

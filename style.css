@@ -10,6 +10,14 @@ body {
   overflow-x: hidden;
 }
 
+button,
+a,
+input,
+textarea,
+select {
+  -webkit-tap-highlight-color: transparent;
+}
+
 body.has-offline-notice #main-content {
   padding-top: 5rem;
 }
@@ -213,6 +221,50 @@ h1, h2, h3, h4 {
   display: flex;
   align-items: center;
   gap: clamp(.8rem, 2vw, 1.6rem);
+}
+
+.header-actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+}
+
+.language-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 36px;
+  padding: 3px;
+  border: 1px solid rgba(244, 240, 229, .14);
+  border-radius: 999px;
+  background: #171a15;
+}
+
+.language-option {
+  min-width: 36px;
+  height: 28px;
+  padding: 0 7px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #aeb1a5;
+  font-family: "JetBrains Mono", monospace;
+  font-size: .65rem;
+  font-weight: 600;
+  letter-spacing: .04em;
+  cursor: pointer;
+  transition: background .2s ease, color .2s ease;
+}
+
+.language-option.is-active {
+  background: #d97757;
+  color: #090b09;
+}
+
+.language-option:focus-visible {
+  outline: 2px solid #6ddd4a;
+  outline-offset: 3px;
 }
 
 .site-nav > a:not(:last-child) {
@@ -508,9 +560,23 @@ footer {
 .nav-link:focus-visible,
 a:not(.nav-link):focus-visible,
 .menu-toggle:focus-visible,
-.pet-toggle:focus-visible {
+.pet-toggle:focus-visible,
+.language-option:focus-visible {
   outline: 2px solid #6ddd4a;
   outline-offset: 4px;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .nav-link:focus,
+  a:focus,
+  button:focus,
+  .menu-toggle:focus,
+  .language-option:focus,
+  .language-option:focus-visible,
+  .pet-toggle:focus,
+  .pet-toggle:focus-visible {
+    outline: none;
+  }
 }
 
 @media (max-width: 767px) {
@@ -537,9 +603,20 @@ a:not(.nav-link):focus-visible,
     padding: 8px 10px 8px 16px;
   }
 
+  .header-actions {
+    order: 2;
+  }
+
+  .language-switch {
+    height: 44px;
+  }
+
+  .language-option {
+    height: 36px;
+  }
+
   .menu-toggle {
     display: inline-flex;
-    order: 2;
     width: 44px;
     height: 44px;
     flex-direction: column;
